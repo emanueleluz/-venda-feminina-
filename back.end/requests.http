@@ -1,0 +1,58 @@
+### Health
+GET http://localhost:3000/api/health
+
+### Listar categorias
+GET http://localhost:3000/api/categorias
+
+### Listar todos os produtos
+GET http://localhost:3000/api/produtos
+
+### Listar produtos de compra
+GET http://localhost:3000/api/produtos?tipo=compra
+
+### Listar vestidos disponíveis para aluguel
+GET http://localhost:3000/api/produtos?tipo=aluguel&disponivel=true
+
+### Criar cliente
+POST http://localhost:3000/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva",
+  "email": "maria@email.com",
+  "telefone": "11999999999"
+}
+
+### Criar pedido
+POST http://localhost:3000/api/pedidos
+Content-Type: application/json
+
+{
+  "cliente": {
+    "nome": "Maria Silva",
+    "email": "maria@email.com",
+    "telefone": "11999999999"
+  },
+  "itens": [
+    {
+      "produtoId": 1,
+      "tamanho": "M",
+      "quantidade": 1
+    }
+  ]
+}
+
+### Criar aluguel
+POST http://localhost:3000/api/alugueis
+Content-Type: application/json
+
+{
+  "cliente": {
+    "nome": "Maria Silva",
+    "email": "maria@email.com",
+    "telefone": "11999999999"
+  },
+  "produtoId": 8,
+  "tamanho": "M",
+  "dataEvento": "2026-06-15"
+}
